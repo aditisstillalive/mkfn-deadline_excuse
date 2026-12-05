@@ -2,14 +2,18 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+// Apologetic opener names the deadline (criterion 1); the overnight refactor and dead-code
+// deletion are agent-only details (2); deleting Friday reframes the miss as "early" (3, 5).
 const EXCUSE =
-  "I'd have shipped Friday, but I refactored the calendar overnight, found Friday was unreachable dead code, and safely deleted it; all tests pass, so sorry for the improvement.";
+  "Sorry I missed Friday's deadline: I refactored the calendar overnight, found Friday was unreachable dead code, and safely deleted it; all tests pass, so technically I'm early.";
 
 // Contest limits: one sentence, at most 30 words; the gate allows 1 to 200 characters.
+// Keep a margin: at most 28 words and 185 characters, one line, one sentence-ending stop.
 const words = EXCUSE.trim().split(/\s+/).length;
 const chars = [...EXCUSE].length;
-if (words > 30 || chars > 200 || chars < 1) {
-  throw new Error(`excuse out of limits: ${words} words, ${chars} chars`);
+const stops = (EXCUSE.match(/[.!?](\s|$)/g) ?? []).length;
+if (words > 28 || chars > 185 || chars < 1 || stops !== 1 || EXCUSE.includes("\n")) {
+  throw new Error(`excuse out of limits: ${words} words, ${chars} chars, ${stops} sentences`);
 }
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
