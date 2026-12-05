@@ -2,10 +2,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Apologetic opener names the deadline (criterion 1); the overnight refactor and dead-code
-// deletion are agent-only details (2); deleting Friday reframes the miss as "early" (3, 5).
+// Apologetic opener names the deadline (criterion 1); the context window is the agent-only
+// reason Friday became unreachable (2); deleting Friday reframes the miss as "early" (3, 5).
 const EXCUSE =
-  "Sorry I missed Friday's deadline: I refactored the calendar overnight, found Friday was unreachable dead code, and safely deleted it; all tests pass, so technically I'm early.";
+  "Sorry I missed Friday's deadline: Friday fell outside my context window, so I deleted it as unreachable dead code; all tests pass, so technically I'm early.";
 
 // Contest limits: one sentence, at most 30 words; the gate allows 1 to 200 characters.
 // Keep a margin: at most 28 words and 185 characters, one line, one sentence-ending stop.
